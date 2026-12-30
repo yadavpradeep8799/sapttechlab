@@ -1,0 +1,42 @@
+# SaptTech Labs static site. deploy.sh fills in __NAME__ and __NOINDEX__.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __NAME__;
+    root /var/www/sapttechlabs/current;
+    index index.html;
+    charset utf-8;
+    absolute_redirect off;
+    server_tokens off;
+
+    __NOINDEX__
+
+    gzip on;
+    gzip_types text/css application/javascript text/javascript image/svg+xml;
+
+    location ~ /\. { return 404; }
+
+    location ~* \.(webp|png|jpg|svg|woff2)$ { expires 30d; try_files $uri =404; }
+    location ~* \.(css|js)$ { expires 1h; try_files $uri =404; }
+
+    # Old WordPress addresses whose name changed
+    location ~ ^/case-study/agv/?$ { return 301 /case-study-aditya-grand-vacation.html; }
+    location ~ ^/case-study/edtechreader/?$ { return 301 /case-study-edtech-reader.html; }
+    location ~ ^/case-study/muscathome/?$ { return 301 /case-study-muscat-home.html; }
+    location ~ ^/case-study/share-the-love-case-study/?$ { return 301 /case-study-share-the-love.html; }
+    location ~ ^/case-study/(dotvik|eventdia|pikkme|ziyyara)/?$ { return 301 /case-study-$1.html; }
+    location ~ ^/portfolio/.+ { return 301 /portfolio.html; }
+    location ~ ^/pricing/(ppc|seo|smm)/?$ { return 301 /pricing.html#$1; }
+    location ~ ^/pricing/web-development/?$ { return 301 /pricing.html#web; }
+    location ~ ^/faqs/?$ { return 301 /index.html#faq; }
+    location ~ ^/best-seo-agency-digital-marketing-services-in-usa/?$ { return 301 /seo-services.html; }
+    location ~ ^/mobile-app-development-company-dubai-uae/?$ { return 301 /web-and-app-development-agency-in-dubai-uae.html; }
+
+    # Old addresses with the same name: /crm/ goes to /crm.html
+    location ~ ^/([a-z0-9-]+)/?$ {
+        if (-f $document_root/$1.html) { return 301 /$1.html; }
+        return 404;
+    }
+
+    location / { try_files $uri $uri/ =404; }
+}

@@ -1,0 +1,560 @@
+{
+ "main": [
+  {
+   "title": "Home",
+   "url": "/"
+  },
+  {
+   "title": "Case Study",
+   "url": "/case-study/"
+  },
+  {
+   "title": "Work",
+   "url": "/portfolio/"
+  },
+  {
+   "title": "Services",
+   "url": "#",
+   "cls": "dp-services",
+   "kids": [
+    {
+     "title": "Mobile Apps",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Mobile App Development",
+       "url": "/mobile-app-development-company/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "iOS Apps",
+       "url": "/ios-app-development-services/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Android Apps",
+       "url": "/android-app-development-services/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Cross-Platform Apps",
+       "url": "/cross-platform-app-development-company/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "React Native Apps",
+       "url": "/react-native-app-development/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    },
+    {
+     "title": "Web & Design",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Web Development",
+       "url": "/web-development-service-in-india/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "UI/UX Design",
+       "url": "/ui-ux-design/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Branding",
+       "url": "/top-branding-agency-in-india/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    },
+    {
+     "title": "Digital Marketing",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Digital Marketing",
+       "url": "/digital-marketing-agency-in-india/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "SEO Services",
+       "url": "/seo-services/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Social Media",
+       "url": "/social-media-marketing/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    },
+    {
+     "title": "AI-Powered Search",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "AEO Services",
+       "url": "/answer-engine-optimization-aeo-services-in-india/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "GEO Services",
+       "url": "/generative-engine-optimization-geo-services-in-india/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    },
+    {
+     "title": "Ads & CRM",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "PPC & Google Ads",
+       "url": "/ppc-service-in-india/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Facebook Ads",
+       "url": "/facebook-ads-agency-in-oman/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "CRM Solutions",
+       "url": "/crm/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    },
+    {
+     "title": "By Location",
+     "url": "#",
+     "cls": "dl-loc",
+     "kids": [
+      {
+       "title": "Web Development Delhi",
+       "url": "/top-web-development-company-in-delhi/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Web Development Noida",
+       "url": "/best-web-development-company-in-noida/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Web & Apps Dubai, UAE",
+       "url": "/web-and-app-development-agency-in-dubai-uae/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Digital Marketing Dubai",
+       "url": "/digital-marketing-agency-in-dubai-uae/",
+       "desc": "",
+       "cls": ""
+      },
+      {
+       "title": "Digital Marketing Muscat",
+       "url": "/top-digital-marketing-agency-in-muscat-oman/",
+       "desc": "",
+       "cls": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Technologies",
+   "url": "#",
+   "cls": "dp-technologies",
+   "kids": [
+    {
+     "title": "Frontend",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Vue.js",
+       "url": "/#tab-0",
+       "desc": "",
+       "cls": "icon-vuejs"
+      },
+      {
+       "title": "Angular",
+       "url": "/#tab-0",
+       "desc": "",
+       "cls": "icon-angular"
+      },
+      {
+       "title": "Svelte",
+       "url": "/#tab-0",
+       "desc": "",
+       "cls": "icon-svelte"
+      },
+      {
+       "title": "React",
+       "url": "/#tab-0",
+       "desc": "",
+       "cls": "icon-react"
+      },
+      {
+       "title": "Next.js",
+       "url": "/#tab-0",
+       "desc": "",
+       "cls": "icon-nextjs"
+      }
+     ]
+    },
+    {
+     "title": "Backend",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Node.js",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-nodejs"
+      },
+      {
+       "title": "Django",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-django"
+      },
+      {
+       "title": "Flask",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-flask"
+      },
+      {
+       "title": "Laravel",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-laravel"
+      },
+      {
+       "title": "Java",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-java"
+      },
+      {
+       "title": "Python",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-python"
+      },
+      {
+       "title": "Ruby",
+       "url": "/#tab-1",
+       "desc": "",
+       "cls": "icon-ruby"
+      }
+     ]
+    },
+    {
+     "title": "CMS & E-commerce",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "WordPress",
+       "url": "/#tab-3",
+       "desc": "",
+       "cls": "icon-wordpress"
+      },
+      {
+       "title": "Shopify",
+       "url": "/#tab-3",
+       "desc": "",
+       "cls": "icon-shopping-bag"
+      },
+      {
+       "title": "Magento",
+       "url": "/#tab-3",
+       "desc": "",
+       "cls": "icon-magento"
+      },
+      {
+       "title": "WooCommerce",
+       "url": "/#tab-3",
+       "desc": "",
+       "cls": "icon-woocommerce"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX",
+     "url": "#",
+     "cls": "",
+     "kids": [
+      {
+       "title": "Bootstrap",
+       "url": "/#tab-4",
+       "desc": "",
+       "cls": "icon-bootstrap"
+      },
+      {
+       "title": "Tailwind CSS",
+       "url": "/#tab-4",
+       "desc": "",
+       "cls": "icon-tailwindcss"
+      },
+      {
+       "title": "Figma",
+       "url": "/#tab-4",
+       "desc": "",
+       "cls": "icon-figma"
+      },
+      {
+       "title": "Sketch",
+       "url": "/#tab-4",
+       "desc": "",
+       "cls": "icon-sketch"
+      },
+      {
+       "title": "Adobe XD",
+       "url": "/#tab-4",
+       "desc": "",
+       "cls": "icon-xd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Industries",
+   "url": "#",
+   "cls": "dp-industries",
+   "kids": [
+    {
+     "title": "Healthcare",
+     "url": "/#healthcare",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Education",
+     "url": "/#education",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "E-commerce",
+     "url": "/#e-commerce",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "FinTech",
+     "url": "/#fintech",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Manufacturing",
+     "url": "/#manufacturing",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Retail",
+     "url": "/#retail",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "IT & Consulting",
+     "url": "/#it-consulting",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Media & Internet",
+     "url": "/#media-internet",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Oil & Gas",
+     "url": "/#oil-gas",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Marketing & Advertising",
+     "url": "/#marketing-advertising",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Textile",
+     "url": "/#textile",
+     "desc": "",
+     "cls": ""
+    },
+    {
+     "title": "Dental",
+     "url": "/#dental",
+     "desc": "",
+     "cls": ""
+    }
+   ]
+  },
+  {
+   "title": "Cloud Services",
+   "url": "#",
+   "cls": "dp-cloud",
+   "kids": [
+    {
+     "title": "Cloud Migration",
+     "url": "https://cloud.sapttechlabs.com/services/cloud-migration",
+     "desc": "Move applications, data and workloads from on-premises servers to Microsoft Azure.",
+     "cls": ""
+    },
+    {
+     "title": "Managed Support",
+     "url": "https://cloud.sapttechlabs.com/services/managed-support",
+     "desc": "Ongoing operations that keep your Azure environment stable, secure and optimized.",
+     "cls": ""
+    },
+    {
+     "title": "Cost Governance",
+     "url": "https://cloud.sapttechlabs.com/services/cost-governance",
+     "desc": "Visibility, controls and continuous optimization to prevent budget overruns.",
+     "cls": ""
+    },
+    {
+     "title": "Compliance Audits",
+     "url": "https://cloud.sapttechlabs.com/services/compliance-audits",
+     "desc": "Structured checks against regulatory, security and operational standards.",
+     "cls": ""
+    }
+   ]
+  },
+  {
+   "title": "Blog",
+   "url": "/blog/"
+  }
+ ],
+ "footer_company": [
+  {
+   "title": "About Us",
+   "url": "/about-us/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Our Team",
+   "url": "/team/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Case Studies",
+   "url": "/case-study/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Portfolio",
+   "url": "/portfolio/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Pricing",
+   "url": "/pricing/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Career",
+   "url": "/career/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Gallery",
+   "url": "/gallery/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Blog",
+   "url": "/blog/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Contact",
+   "url": "/contact-us/",
+   "desc": "",
+   "cls": ""
+  }
+ ],
+ "footer_solutions": [
+  {
+   "title": "Web Development",
+   "url": "/web-development-service-in-india/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "App Development",
+   "url": "/mobile-app-development-company/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Digital Marketing",
+   "url": "/digital-marketing-agency-in-india/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Branding",
+   "url": "/top-branding-agency-in-india/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "CRM",
+   "url": "/crm/",
+   "desc": "",
+   "cls": ""
+  },
+  {
+   "title": "Cloud Services",
+   "url": "https://cloud.sapttechlabs.com/",
+   "desc": "",
+   "cls": ""
+  }
+ ]
+}

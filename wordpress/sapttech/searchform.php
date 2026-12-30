@@ -1,0 +1,1 @@
+<form class="srch" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>"><input type="search" name="s" aria-label="Search articles" placeholder="Search articles" value="<?php echo esc_attr( get_search_query( false ) ); ?>"><input type="hidden" name="post_type" value="post"><button class="btn" type="submit">Search</button></form>
