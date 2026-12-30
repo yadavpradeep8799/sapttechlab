@@ -14,6 +14,11 @@ function sapttech_page_box( $post ) {
 	};
 	echo '<p><label><strong>Title in Google</strong><br><input class="widefat" name="sapttech_seo_title" value="' . esc_attr( $m( 'seo_title' ) ) . '"></label></p>';
 	echo '<p><label><strong>Description in Google</strong><br><textarea class="widefat" rows="2" name="sapttech_desc">' . esc_textarea( $m( 'desc' ) ) . '</textarea></label></p>';
+	echo '<p><label><strong>Contact section heading</strong> (empty: the one from Site details)<br><input class="widefat" name="sapttech_cta_heading" value="' . esc_attr( $m( 'cta_heading' ) ) . '"></label></p>';
+	echo '<p><label><strong>Small text above that heading</strong><br><input class="widefat" name="sapttech_cta_label" value="' . esc_attr( $m( 'cta_label' ) ) . '"></label></p>';
+	if ( 'case_study' === $post->post_type ) {
+		echo '<p><label><strong>Link to another website instead of this page</strong> (optional)<br><input class="widefat" type="url" name="sapttech_url" value="' . esc_attr( $m( 'url' ) ) . '"></label></p>';
+	}
 	echo '<p><label><strong>Service selected in the contact form</strong><br><select name="sapttech_service"><option value="">None</option>';
 	foreach ( array_filter( array_map( 'trim', explode( "\n", sapttech_get( 'services' ) ) ) ) as $s ) {
 		echo '<option' . selected( $s, $m( 'service' ), false ) . '>' . esc_html( $s ) . '</option>';
@@ -24,8 +29,11 @@ add_action( 'save_post', function ( $id ) {
 	if ( ! isset( $_POST['sapttech_page_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['sapttech_page_nonce'] ), 'sapttech_page' ) || wp_is_post_revision( $id ) || ! current_user_can( 'edit_post', $id ) ) {
 		return;
 	}
-	foreach ( array( 'seo_title', 'desc', 'service', 'hide_cta' ) as $k ) {
+	foreach ( array( 'seo_title', 'desc', 'service', 'hide_cta', 'cta_heading', 'cta_label' ) as $k ) {
 		update_post_meta( $id, '_sapttech_' . $k, isset( $_POST[ 'sapttech_' . $k ] ) ? sanitize_text_field( $_POST[ 'sapttech_' . $k ] ) : '' );
+	}
+	if ( isset( $_POST['sapttech_url'] ) ) {
+		update_post_meta( $id, '_sapttech_url', esc_url_raw( wp_unslash( $_POST['sapttech_url'] ) ) );
 	}
 } );
 
@@ -37,15 +45,12 @@ add_filter( 'document_title_parts', function ( $p ) {
 	if ( sapttech_has_seo_plugin() ) {
 		return $p;
 	}
-	if ( is_post_type_archive( 'case_study' ) ) {
-		$p['title'] = 'Case Studies';
-	}
-	$t = is_singular() ? get_post_meta( get_queried_object_id(), '_sapttech_seo_title', true ) : '';
+	// "Title in Google" is the whole title, exactly as typed.
+	$t = is_post_type_archive( 'case_study' ) ? sapttech_get( 'cases_title' ) : '';
+	$t = is_singular() || ( is_home() && ! is_paged() ) ? get_post_meta( get_queried_object_id(), '_sapttech_seo_title', true ) : $t;
 	if ( $t ) {
 		$p['title'] = $t;
-		if ( is_front_page() ) {
-			unset( $p['tagline'], $p['site'] );
-		}
+		unset( $p['tagline'], $p['site'] );
 	}
 	return $p;
 } );
@@ -59,9 +64,10 @@ add_action( 'wp_head', function () {
 		$d  = get_post_meta( $id, '_sapttech_desc', true );
 		$d  = $d ? $d : ( is_singular( array( 'post', 'case_study' ) ) ? get_the_excerpt( $id ) : '' );
 	} elseif ( is_home() ) {
-		$d = sapttech_get( 'blog_intro' );
+		$d = get_post_meta( get_queried_object_id(), '_sapttech_desc', true );
+		$d = $d ? $d : sapttech_get( 'blog_intro' );
 	} elseif ( is_post_type_archive( 'case_study' ) ) {
-		$d = sapttech_get( 'cases_intro' );
+		$d = sapttech_get( 'cases_desc' );
 	}
 	if ( $d ) {
 		echo '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $d ) ) . '">' . "\n";

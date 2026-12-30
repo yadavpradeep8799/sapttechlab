@@ -45,6 +45,14 @@ function sapttech_logo() {
 function sapttech_hide_cta() {
 	return is_404() || ( is_singular() && '1' === get_post_meta( get_queried_object_id(), '_sapttech_hide_cta', true ) );
 }
+/** Heading of the contact section: the page's own, or the one from Site details with its text. */
+function sapttech_cta_text() {
+	$id    = is_singular() ? get_queried_object_id() : 0;
+	$own   = $id ? get_post_meta( $id, '_sapttech_cta_heading', true ) : '';
+	$label = $id ? get_post_meta( $id, '_sapttech_cta_label', true ) : '';
+	$text  = $own ? '' : sapttech_get( 'cta_text' );
+	return ( $label ? '<p class="ey">' . esc_html( $label ) . '</p>' : '' ) . '<h2>' . esc_html( $own ? $own : sapttech_get( 'cta_heading' ) ) . '</h2>' . ( $text ? "\n" . '<p class="m">' . esc_html( $text ) . '</p>' : '' );
+}
 /** The contact section on this page, or the contact page when there is none. */
 function sapttech_contact_link() {
 	return ! sapttech_hide_cta() || is_page( 'contact-us' ) ? '#contact' : home_url( '/contact-us/' );

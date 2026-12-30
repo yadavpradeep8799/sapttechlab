@@ -41,7 +41,16 @@ class SaptTech_Import {
 	}
 
 	private function add( $type, $p, $label ) {
-		$old = get_posts( array( 'post_type' => $type, 'name' => $p['slug'], 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+		$up  = 0;
+		if ( ! empty( $p['parent'] ) ) {
+			$up = get_page_by_path( $p['parent'] );
+			$up = $up ? $up->ID : 0;
+		}
+		$old = array( 'post_type' => $type, 'name' => $p['slug'], 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' );
+		if ( 'page' === $type ) {
+			$old['post_parent'] = $up;
+		}
+		$old = get_posts( $old );
 		// A new WordPress comes with a sample privacy policy draft. Fill that one in.
 		$sample = $old && 'draft' === get_post_status( $old[0] ) && (int) get_option( 'wp_page_for_privacy_policy' ) === (int) $old[0];
 		if ( $old && ! $sample ) {
@@ -55,7 +64,7 @@ class SaptTech_Import {
 		$post = array(
 			'post_type' => $type, 'post_status' => 'publish', 'post_name' => $p['slug'], 'post_title' => $p['title'], 'post_content' => $content,
 			'post_excerpt' => isset( $p['excerpt'] ) ? $p['excerpt'] : '', 'menu_order' => isset( $p['order'] ) ? $p['order'] : 0,
-			'comment_status' => 'closed', 'ping_status' => 'closed',
+			'post_parent' => $up, 'comment_status' => 'closed', 'ping_status' => 'closed',
 			'post_author' => get_current_user_id() ? get_current_user_id() : (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0],
 		);
 		if ( $sample ) {
@@ -68,7 +77,7 @@ class SaptTech_Import {
 		if ( is_wp_error( $id ) ) {
 			throw new RuntimeException( $p['slug'] . ': ' . $id->get_error_message() );
 		}
-		foreach ( array( 'seo_title', 'desc', 'service' ) as $k ) {
+		foreach ( array( 'seo_title', 'desc', 'service', 'cta_heading', 'cta_label', 'url' ) as $k ) {
 			if ( ! empty( $p[ $k ] ) ) {
 				update_post_meta( $id, '_sapttech_' . $k, wp_slash( $p[ $k ] ) );
 			}
@@ -122,13 +131,21 @@ class SaptTech_Import {
 		$d   = $this->data( 'content' );
 		$ids = array();
 		foreach ( $d['pages'] as $p ) {
-			$ids[ $p['slug'] ] = $this->add( 'page', $p, 'pages' );
+			$id = $this->add( 'page', $p, 'pages' );
+			if ( empty( $p['parent'] ) ) {
+				$ids[ $p['slug'] ] = $id;
+			}
 		}
 		foreach ( $d['cases'] as $p ) {
 			$this->add( 'case_study', $p, 'case studies' );
 		}
 		foreach ( $d['posts'] as $p ) {
 			$this->add( 'post', $p, 'articles' );
+		}
+		// The sample article of a new WordPress, if nobody has changed it.
+		$sample = get_page_by_path( 'hello-world', OBJECT, 'post' );
+		if ( $sample && false !== strpos( $sample->post_content, 'Welcome to WordPress. This is your first post.' ) ) {
+			wp_trash_post( $sample->ID );
 		}
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['home'] );
