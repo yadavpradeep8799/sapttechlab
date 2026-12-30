@@ -7,9 +7,22 @@
 - `wordpress/deploy.sh`: installs or updates the WordPress site on an Ubuntu server
 - `deploy/`: hosts only the static version. Not needed for WordPress
 
-## Update the WordPress site
+## Install on a server
 
-    bash wordpress/deploy.sh ubuntu@SERVER_IP
+On a new Ubuntu or Debian server:
 
-Later runs update only the theme and the core plugin. Content and leads stay as they are.
+    git clone https://github.com/yadavpradeep8799/sapttechlab.git
+    cd sapttechlab
+    sudo bash wordpress/server.sh dev.sapttechlabs.com
+
+Once DNS points to the server, add HTTPS:
+
+    sudo bash wordpress/server.sh dev.sapttechlabs.com https
+
+## Update
+
+    git pull
+    sudo bash wordpress/server.sh dev.sapttechlabs.com https
+
+Updates change only the theme and the core plugin. Content and leads stay as they are.
 Never commit passwords, `wp-config.php` or database dumps.

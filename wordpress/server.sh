@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
-# Runs on the Ubuntu server as root. Called by deploy.sh.
+# Installs or updates the WordPress site. Run on the Ubuntu or Debian server, from the repository:
+#   sudo bash wordpress/server.sh dev.sapttechlabs.com          first install, or update after "git pull"
+#   sudo bash wordpress/server.sh dev.sapttechlabs.com https    also adds the HTTPS certificate
+# Later runs update only the theme and the core plugin. Content and leads stay as they are.
 set -euo pipefail
-DIR=$1; NAME=$2; TLS=${3:-}
+NAME=${1:-}; TLS=${2:-}
+DIR=$(cd "$(dirname "$0")" && pwd)
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 WEB=/var/www/sapttechlabs-wp
 CONF=/etc/nginx/sites-available/sapttechlabs
 LOGIN=/root/sapttech-wp-login.txt
 stop() { echo "STOPPED: $1"; exit 1; }
 wp() { sudo -u www-data -H env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache php -d memory_limit=512M /usr/local/bin/wp --path="$WEB" "$@"; }
 
-[ -f /etc/debian_version ] || stop "this script is for Ubuntu."
+[[ $NAME =~ ^[A-Za-z0-9.-]+$ && $TLS =~ ^(https)?$ ]] || stop "use: sudo bash wordpress/server.sh ADDRESS [https]"
+[ "$(id -u)" = 0 ] || stop "run this with sudo."
+[ -f /etc/debian_version ] || stop "this script is for Ubuntu or Debian."
 USED=$(ss -ltnpH 'sport = :80' || true)
 if [ -n "$USED" ] && ! grep -q nginx <<<"$USED"; then echo "$USED"; stop "another program already uses port 80. Nothing was changed."; fi
 
@@ -25,9 +32,9 @@ apt-get install -y -q --no-remove $PKGS
 mysql -e 'SELECT 1' >/dev/null || stop "cannot open the database server as root."
 if [ ! -x /usr/local/bin/wp ]; then
   B=https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
-  curl -fsSL -o "$DIR/wp" $B; curl -fsSL -o "$DIR/wp.sha512" $B.sha512
-  [ "$(sha512sum < "$DIR/wp" | cut -d' ' -f1)" = "$(cut -d' ' -f1 < "$DIR/wp.sha512")" ] || stop "WP-CLI download is damaged. Run this again."
-  install -m 755 "$DIR/wp" /usr/local/bin/wp
+  curl -fsSL -o "$TMP/wp" $B; curl -fsSL -o "$TMP/wp.sha512" $B.sha512
+  [ "$(sha512sum < "$TMP/wp" | cut -d' ' -f1)" = "$(cut -d' ' -f1 < "$TMP/wp.sha512")" ] || stop "WP-CLI download is damaged. Run this again."
+  install -m 755 "$TMP/wp" /usr/local/bin/wp
 fi
 PHPV=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
 SOCK=/run/php/php$PHPV-fpm.sock
@@ -116,7 +123,7 @@ if command -v ufw >/dev/null && ufw status | grep -q '^Status: active'; then ufw
 
 SCHEME=http
 if [ "$TLS" = https ]; then
-  apt-get install -y -q certbot python3-certbot-nginx
+  apt-get install -y -q --no-remove certbot python3-certbot-nginx
   ARGS=(); for n in $NAMES; do ARGS+=(-d "$n"); done
   certbot --nginx "${ARGS[@]}" --redirect --agree-tos --register-unsafely-without-email --non-interactive || stop "no certificate. Check that DNS for $NAMES points to this server."
 fi

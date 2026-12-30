@@ -13,4 +13,4 @@ cd "$(dirname "$0")"
 DIR=/tmp/sapttech-wp-$(date +%Y%m%d%H%M%S)
 echo "Uploading to $TARGET ..."
 COPYFILE_DISABLE=1 tar --no-xattrs -czf - --exclude .DS_Store sapttech sapttech-core sapttech-import server.sh | ssh "$TARGET" "mkdir -m 700 $DIR && tar xzf - -C $DIR"
-ssh -t "$TARGET" "sudo bash $DIR/server.sh $DIR $NAME $TLS; code=\$?; sudo rm -rf $DIR; exit \$code"
+ssh -t "$TARGET" "sudo bash $DIR/server.sh $NAME $TLS; code=\$?; sudo rm -rf $DIR; exit \$code"
