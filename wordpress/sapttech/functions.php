@@ -25,10 +25,11 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	foreach ( array( 'style', 'pages', 'wp' ) as $f ) {
+	foreach ( array( 'style', 'pages', 'wp', 'fit' ) as $f ) {
 		wp_enqueue_style( 'sapttech-' . $f, get_theme_file_uri( "css/$f.css" ), array(), filemtime( get_theme_file_path( "css/$f.css" ) ) );
 	}
 	wp_enqueue_script( 'sapttech', get_theme_file_uri( 'js/main.js' ), array(), filemtime( get_theme_file_path( 'js/main.js' ) ), true );
+	wp_enqueue_script( 'sapttech-fit', get_theme_file_uri( 'js/fit.js' ), array( 'sapttech' ), filemtime( get_theme_file_path( 'js/fit.js' ) ), true );
 	wp_dequeue_style( 'classic-theme-styles' );
 } );
 add_action( 'wp_head', function () {
