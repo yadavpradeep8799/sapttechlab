@@ -1,0 +1,282 @@
+{
+"page:about-us": {
+"hash": "accf2c098fa082c7a4e2b03e1364fc7e",
+"order": 0,
+"seo_title": "About Us",
+"desc": "SaptTech Labs is a digital marketing and web and app development company based in Noida, India.",
+"service": ""
+},
+"page:android-app-development-services": {
+"hash": "f1fa871dcace0cd8e3f2ea1ecf3c509c",
+"order": 0,
+"seo_title": "Android App Development Services",
+"desc": "Custom Android apps in Kotlin and Java, from planning and design to Google Play launch and support.",
+"service": "Web & App Development"
+},
+"page:answer-engine-optimization-aeo-services-in-india": {
+"hash": "983c31a2c5f8cf32c3a92ff3d53a7c87",
+"order": 0,
+"seo_title": "Answer Engine Optimization (AEO) Services in India",
+"desc": "AEO services that help search engines and AI assistants understand, trust and cite your content.",
+"service": "Digital Marketing & Growth"
+},
+"page:best-web-development-company-in-noida": {
+"hash": "d9b107d1159830bc56d0df44900cfe14",
+"order": 0,
+"seo_title": "Web Development Company in Noida",
+"desc": "A Noida-based team for custom websites, e-commerce stores and web and app development.",
+"service": "Web & App Development"
+},
+"page:blog": {
+"hash": "66e34659da548cc98b9fd7b22256f8c7",
+"order": 0,
+"seo_title": "Blog",
+"desc": "Articles on websites, apps, SEO, AI search and digital marketing from SaptTech Labs.",
+"service": ""
+},
+"page:career": {
+"hash": "829155822515da36f533d623f6b17826",
+"order": 0,
+"seo_title": "Career",
+"desc": "Work with SaptTech Labs in web development, app development, SEO or social media.",
+"service": ""
+},
+"page:contact-us": {
+"hash": "839fdd32d1895f3dd4cec80de386dbdc",
+"order": 0,
+"seo_title": "Contact Us",
+"desc": "Call, email or message SaptTech Labs, or send your project details.",
+"service": ""
+},
+"page:crm": {
+"hash": "be61b5b7114dd866f7c0f9031cb8dc5c",
+"order": 0,
+"seo_title": "CRM Solutions",
+"desc": "Custom CRM software to organise leads, track sales and manage customer relationships from one platform.",
+"service": "Business Technology"
+},
+"page:cross-platform-app-development-company": {
+"hash": "2648baeff979e0f16f600cfaa83cc333",
+"order": 0,
+"seo_title": "Cross-Platform App Development Company",
+"desc": "Cross-platform apps for Android and iOS with Flutter and React Native, planned, built, tested and supported by one team.",
+"service": "Web & App Development"
+},
+"page:digital-marketing-agency-in-dubai-uae": {
+"hash": "76f566fbcc99d01df5d39be1ca7c3d7e",
+"order": 0,
+"seo_title": "Digital Marketing Agency in Dubai, UAE",
+"desc": "SEO, social media, PPC, content and email marketing for businesses in Dubai and across the UAE.",
+"service": "Digital Marketing & Growth"
+},
+"page:digital-marketing-agency-in-india": {
+"hash": "a1778dfae41ce128a623ae108e1ee4d6",
+"order": 0,
+"seo_title": "Digital Marketing Agency in India",
+"desc": "SEO, social media, paid ads, content and reputation management, planned together around your business goals.",
+"service": "Digital Marketing & Growth"
+},
+"page:facebook-ads-agency-in-oman": {
+"hash": "feb50c1c9adceb4d30649cb74bb012e2",
+"order": 0,
+"seo_title": "Facebook and Instagram Ads Agency in Oman",
+"desc": "Meta ads for businesses in Oman: audience research, creative, tracking and campaign management.",
+"service": "Digital Marketing & Growth"
+},
+"page:gallery": {
+"hash": "d9cec940fc10f40b4c08c13308a37905",
+"order": 0,
+"seo_title": "Gallery",
+"desc": "Festivals, celebrations and office life at SaptTech Labs.",
+"service": ""
+},
+"page:generative-engine-optimization-geo-services-in-india": {
+"hash": "6955460ef86a8b99bfd865190432b657",
+"order": 0,
+"seo_title": "Generative Engine Optimization (GEO) Services in India",
+"desc": "GEO services to improve how your brand is understood and mentioned by ChatGPT, Gemini, Claude and Perplexity.",
+"service": "Digital Marketing & Growth"
+},
+"page:home": {
+"hash": "bf77da3c4ce2f61152894c726bee2e0e",
+"order": 0,
+"seo_title": "SaptTech Labs | Web & App Development and Digital Marketing",
+"desc": "SaptTech Labs builds websites and mobile apps and runs result-driven digital marketing, so your business can build its digital presence and grow.",
+"service": ""
+},
+"page:ios-app-development-services": {
+"hash": "073ffc8758ca22776d08478749a56324",
+"order": 0,
+"seo_title": "iOS App Development Services",
+"desc": "Custom iPhone and iPad apps in Swift and SwiftUI, from first idea to App Store submission and support.",
+"service": "Web & App Development"
+},
+"page:mobile-app-development-company": {
+"hash": "f38ec7d2f6f6a8287a5cc41b404bc6f6",
+"order": 0,
+"seo_title": "Mobile App Development Company",
+"desc": "Custom Android and iOS app development, from idea and design to testing, store launch and support.",
+"service": "Web & App Development"
+},
+"page:portfolio": {
+"hash": "7150ac6df904a6d5e0534c00d63f02f6",
+"order": 0,
+"seo_title": "Portfolio",
+"desc": "Websites, brands, mobile apps and social media creatives by SaptTech Labs.",
+"service": ""
+},
+"page:ppc-service-in-india": {
+"hash": "4a556baa943607880a0ff509494c77e1",
+"order": 0,
+"seo_title": "PPC and Google Ads Services in India",
+"desc": "PPC campaign management across Google, YouTube, Meta, LinkedIn and ChatGPT ads, focused on leads.",
+"service": "Digital Marketing & Growth"
+},
+"page:pricing": {
+"hash": "e7f62ce14a1fc7ae7650c9ff919b8a4a",
+"order": 0,
+"seo_title": "Pricing",
+"desc": "Monthly SEO, social media and PPC plans, and custom quotes for web development.",
+"service": ""
+},
+"page:privacy-policy": {
+"hash": "e28cea1c59027495f7aa7f70a7a3c73e",
+"order": 0,
+"seo_title": "Privacy Policy",
+"desc": "How SaptTech Labs collects, uses and protects your information.",
+"service": ""
+},
+"page:react-native-app-development": {
+"hash": "53395972acd3cd8a734a55f14bcbf017",
+"order": 0,
+"seo_title": "React Native App Development",
+"desc": "One React Native codebase for Android and iOS, with design, development, testing and support from one team.",
+"service": "Web & App Development"
+},
+"page:seo-services": {
+"hash": "49bfc8b6113c3feb960f8b1e83407c33",
+"order": 0,
+"seo_title": "SEO Services",
+"desc": "On-page, off-page, technical, local and e-commerce SEO to help customers find your business in search.",
+"service": "Digital Marketing & Growth"
+},
+"page:social-media-marketing": {
+"hash": "4d845ee06241e462e47fb684f1a0c2c3",
+"order": 0,
+"seo_title": "Social Media Marketing",
+"desc": "Social media strategy, content, management, advertising and influencer marketing for growing brands.",
+"service": "Digital Marketing & Growth"
+},
+"page:team": {
+"hash": "24dd7db8f491db1be17c1ff04e7dc74a",
+"order": 0,
+"seo_title": "Our Team",
+"desc": "Meet the developers, designers and marketers behind SaptTech Labs.",
+"service": ""
+},
+"page:terms-and-conditions": {
+"hash": "0ce20a41903a988ea7f3ec757f594b91",
+"order": 0,
+"seo_title": "Terms & Conditions",
+"desc": "The terms that apply to using the SaptTech Labs website and services.",
+"service": ""
+},
+"page:top-branding-agency-in-india": {
+"hash": "8d9553d49462dc5ad0e1dc53b0fad542",
+"order": 0,
+"seo_title": "Branding Agency in India",
+"desc": "Brand strategy, logo and visual identity, packaging, messaging and personal branding.",
+"service": "Design & Branding"
+},
+"page:top-digital-marketing-agency-in-muscat-oman": {
+"hash": "2f9343396e58bba613fb9a488ffa039f",
+"order": 0,
+"seo_title": "Digital Marketing Agency in Muscat, Oman",
+"desc": "SEO, social media, PPC, content and creative services for businesses in Muscat and across Oman.",
+"service": "Digital Marketing & Growth"
+},
+"page:top-web-development-company-in-delhi": {
+"hash": "264dbe15c75bee0066f76ec3571eeada",
+"order": 0,
+"seo_title": "Web Development Company in Delhi",
+"desc": "Custom websites, online stores and web applications for businesses in Delhi, with SEO, security and support built in.",
+"service": "Web & App Development"
+},
+"page:ui-ux-design": {
+"hash": "44340b5da40589f373ae76cc74c51b6e",
+"order": 0,
+"seo_title": "UI/UX Design",
+"desc": "User research, wireframes, prototypes and interface design for websites and mobile apps.",
+"service": "Design & Branding"
+},
+"page:web-and-app-development-agency-in-dubai-uae": {
+"hash": "c3369313dc2cf0524f77b13ffb059fe0",
+"order": 0,
+"seo_title": "Web and App Development Agency in Dubai, UAE",
+"desc": "Websites, mobile apps and enterprise software for startups and growing businesses in Dubai and across the UAE.",
+"service": "Web & App Development"
+},
+"page:web-development-service-in-india": {
+"hash": "1368ea3a5af7da19f6e5fb0f9fee9417",
+"order": 0,
+"seo_title": "Web Development Service in India",
+"desc": "Custom websites, web apps and online stores, designed around your business goals and supported after launch.",
+"service": "Web & App Development"
+},
+"case_study:agv": {
+"hash": "967fede19810501805d15aeccc1409c7",
+"order": 7,
+"seo_title": "Aditya Grand Vacation Case Study",
+"desc": "A travel company with customised holiday packages in India and abroad. We used Meta ads and social content to inspire trips and bring in enquiries.",
+"service": "Digital Marketing & Growth"
+},
+"case_study:dotvik": {
+"hash": "a7e4a40bdf2a79cbd6794aadf007ef93",
+"order": 6,
+"seo_title": "Dotvik Solutions Case Study",
+"desc": "Dotvik provides enterprise mobility, cloud and digital transformation services. It needed more visibility and better leads.",
+"service": "Digital Marketing & Growth"
+},
+"case_study:edtechreader": {
+"hash": "961b1927d549915c020ab359d6394385",
+"order": 8,
+"seo_title": "EdTech Reader Case Study",
+"desc": "A digital publication covering education, technology, startups and business. We rebuilt its website and improved its search visibility.",
+"service": "Web & App Development"
+},
+"case_study:eventdia": {
+"hash": "b6f1257d009c04ac8b490b93badbbc52",
+"order": 1,
+"seo_title": "EventDia Case Study",
+"desc": "EventDia connects customers with event professionals. We used category-led social posts and Meta ads to start conversations with vendors.",
+"service": "Digital Marketing & Growth"
+},
+"case_study:muscathome": {
+"hash": "96aa21d7ab0dbf0223082b0ba142828c",
+"order": 4,
+"seo_title": "Muscat Home Case Study",
+"desc": "Muscat Home connects people with property and with trusted professionals for services like cleaning and plumbing.",
+"service": "Web & App Development"
+},
+"case_study:pikkme": {
+"hash": "974bfe47761e0879b82b73d993c5f054",
+"order": 5,
+"seo_title": "Pikkme Case Study",
+"desc": "Pikkme sells premium and customisable phone covers. We built its Shopify store, then grew its search traffic.",
+"service": "Web & App Development"
+},
+"case_study:share-the-love-case-study": {
+"hash": "f811ecb06afe13f56f1563ab1e1c7b54",
+"order": 3,
+"seo_title": "Share The Love Case Study",
+"desc": "“Made with love, made to share.” A new burger, pizza and cheesecake brand needed an identity that felt warm, fresh and premium from day one.",
+"service": "Design & Branding"
+},
+"case_study:ziyyara": {
+"hash": "c1f0d15b0fde0e14361860ff724df69f",
+"order": 2,
+"seo_title": "Ziyyara Edutech Case Study",
+"desc": "Ziyyara offers one-on-one online tuition to students in India, the UAE, the USA, Bahrain, Mauritius and beyond.",
+"service": "Digital Marketing & Growth"
+}
+}

@@ -24,5 +24,9 @@ Once DNS points to the server, add HTTPS:
     git pull
     sudo bash wordpress/server.sh dev.sapttechlabs.com https
 
-Updates change only the theme and the core plugin. Content and leads stay as they are.
+To also bring the pages and case studies to the texts in this repository (the database is saved in `/root` first, and pages changed in WordPress are skipped):
+
+    sudo bash wordpress/server.sh dev.sapttechlabs.com content
+
+Other updates change only the theme and the core plugin. Content and leads stay as they are.
 Never commit passwords, `wp-config.php` or database dumps.

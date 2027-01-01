@@ -2,9 +2,13 @@
 # Installs or updates the WordPress site. Run on the Ubuntu or Debian server, from the repository:
 #   sudo bash wordpress/server.sh dev.sapttechlabs.com          first install, or update after "git pull"
 #   sudo bash wordpress/server.sh dev.sapttechlabs.com https    also adds the HTTPS certificate
+#   sudo bash wordpress/server.sh dev.sapttechlabs.com content  also brings the pages and case studies to the texts in the repository
 # Later runs update only the theme and the core plugin. Content and leads stay as they are.
+# "content" saves the database in /root first, and skips pages that were changed in WordPress.
 set -euo pipefail
-NAME=${1:-}; TLS=${2:-}
+NAME=${1:-}; shift || true
+TLS=; CONTENT=; BADARG=
+for a in "$@"; do case $a in https) TLS=https;; content) CONTENT=1;; *) BADARG=1;; esac; done
 DIR=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 WEB=/var/www/sapttechlabs-wp
@@ -13,7 +17,7 @@ LOGIN=/root/sapttech-wp-login.txt
 stop() { echo "STOPPED: $1"; exit 1; }
 wp() { sudo -u www-data -H env WP_CLI_CACHE_DIR=/tmp/wp-cli-cache php -d memory_limit=512M /usr/local/bin/wp --path="$WEB" "$@"; }
 
-[[ $NAME =~ ^[A-Za-z0-9.-]+$ && $TLS =~ ^(https)?$ ]] || stop "use: sudo bash wordpress/server.sh ADDRESS [https]"
+[[ $NAME =~ ^[A-Za-z0-9.-]+$ && -z $BADARG ]] || stop "use: sudo bash wordpress/server.sh ADDRESS [https] [content]"
 [ "$(id -u)" = 0 ] || stop "run this with sudo."
 [ -f /etc/debian_version ] || stop "this script is for Ubuntu or Debian."
 USED=$(ss -ltnpH 'sport = :80' || true)
@@ -82,6 +86,16 @@ if [ -z "$(wp option get sapttech_imported 2>/dev/null || true)" ]; then
   wp plugin activate sapttech-import
   wp sapttech import
   wp option update sapttech_imported 1
+  wp plugin deactivate sapttech-import
+  rm -rf "$WEB/wp-content/plugins/sapttech-import"
+elif [ -n "$CONTENT" ]; then
+  echo "== Updating pages and case studies"
+  BACKUP=/root/sapttech-db-$(date +%Y%m%d%H%M%S).sql
+  ( umask 077; wp db export - > "$BACKUP" ) && tail -n 5 "$BACKUP" | grep -q 'Dump completed' || stop "the database backup failed. The content was not changed."
+  echo "Database backup: $BACKUP"
+  put sapttech-import "$WEB/wp-content/plugins/sapttech-import"
+  wp plugin activate sapttech-import
+  wp sapttech update
   wp plugin deactivate sapttech-import
   rm -rf "$WEB/wp-content/plugins/sapttech-import"
 fi

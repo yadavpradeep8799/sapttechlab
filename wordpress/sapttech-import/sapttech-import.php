@@ -102,6 +102,123 @@ class SaptTech_Import {
 		return $id;
 	}
 
+	/**
+	 * Brings an existing site to the texts in this plugin. A page that was changed in WordPress is left alone and listed.
+	 * Articles, leads and new pages made in WordPress are not touched.
+	 */
+	public function update() {
+		if ( ! post_type_exists( 'case_study' ) ) {
+			throw new RuntimeException( 'Activate the SaptTech Core plugin first.' );
+		}
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		wp_raise_memory_limit( 'image' );
+		kses_remove_filters();
+		$old = $this->data( 'old' );
+		$d   = $this->data( 'content' );
+		$r   = array( 'updated' => 0, 'added' => 0, 'already new' => 0, 'kept because you changed them' => array() );
+		foreach ( array( 'page' => 'pages', 'case_study' => 'cases' ) as $type => $list ) {
+			foreach ( $d[ $list ] as $p ) {
+				$name = ( empty( $p['parent'] ) ? '' : $p['parent'] . '/' ) . $p['slug'];
+				$was  = isset( $old[ "$type:$name" ] ) ? $old[ "$type:$name" ] : null;
+				$post = get_page_by_path( $name, OBJECT, $type );
+				if ( ! $post ) {
+					if ( $was ) {
+						$r['kept because you changed them'][] = "$name (removed)";
+					} else {
+						$this->add( $type, $p, 'pages' );
+						++$r['added'];
+					}
+					continue;
+				}
+				$now = $this->hash( $post->post_title, $post->post_content, $post->post_excerpt );
+				if ( $now === $this->hash( $p['title'], $p['content'], isset( $p['excerpt'] ) ? $p['excerpt'] : '' ) ) {
+					++$r['already new'];
+				} elseif ( ! $was || $now !== $was['hash'] ) {
+					$r['kept because you changed them'][] = $name;
+					continue;
+				} else {
+					$new = array( 'ID' => $post->ID, 'post_title' => $p['title'], 'post_content' => $p['content'], 'post_excerpt' => isset( $p['excerpt'] ) ? $p['excerpt'] : '' );
+					$id  = wp_update_post( wp_slash( $new ), true );
+					if ( is_wp_error( $id ) ) {
+						throw new RuntimeException( $name . ': ' . $id->get_error_message() );
+					}
+					++$r['updated'];
+				}
+				$this->update_details( $post, $p, $was );
+			}
+		}
+		// Saved headings that are still the old standard text make way for the new ones.
+		$saved = get_option( 'sapttech_settings', array() );
+		foreach ( $this->data( 'old-settings' ) as $k => $v ) {
+			if ( isset( $saved[ $k ] ) && trim( $saved[ $k ] ) === $v ) {
+				unset( $saved[ $k ] );
+			}
+		}
+		if ( $saved ) {
+			remove_all_filters( 'sanitize_option_sapttech_settings' ); // It would put the empty ones back.
+			update_option( 'sapttech_settings', $saved );
+		}
+		if ( ! get_option( 'sapttech_menu_links' ) ) {
+			$r['menu links'] = $this->new_links();
+			update_option( 'sapttech_menu_links', 1 );
+		}
+		flush_rewrite_rules();
+		return $r;
+	}
+
+	private function hash( $title, $content, $excerpt ) {
+		return md5( $title . "\n" . trim( $content ) . "\n" . $excerpt );
+	}
+
+	/** Search title, description, order and image, each only when it is still what the import set. */
+	private function update_details( $post, $p, $was ) {
+		foreach ( array( 'seo_title', 'desc', 'service', 'cta_heading', 'cta_label', 'url' ) as $k ) {
+			$now = (string) get_post_meta( $post->ID, '_sapttech_' . $k, true );
+			if ( isset( $p[ $k ] ) && ( '' === $now || ( isset( $was[ $k ] ) && $now === $was[ $k ] ) ) ) {
+				update_post_meta( $post->ID, '_sapttech_' . $k, wp_slash( $p[ $k ] ) );
+			}
+		}
+		if ( isset( $p['order'], $was['order'] ) && (int) $post->menu_order === (int) $was['order'] ) {
+			wp_update_post( array( 'ID' => $post->ID, 'menu_order' => $p['order'] ) );
+		}
+		$image = get_post_thumbnail_id( $post );
+		if ( ! empty( $p['image'] ) && ( ! $image || get_post_meta( $image, '_sapttech_file', true ) ) ) {
+			set_post_thumbnail( $post->ID, $this->attach( $p['image'], $p['title'] ) );
+		}
+	}
+
+	/** Adds the links that came with the new pages to the existing menus. */
+	private function new_links() {
+		$n = 0;
+		foreach ( array(
+			array( 'main', 'By Location', 'Mobile Apps in Dubai', '/mobile-app-development-company-dubai-uae/' ),
+			array( 'main', 'By Location', 'SEO & Marketing in USA', '/best-seo-agency-digital-marketing-services-in-usa/' ),
+			array( 'footer_company', '', 'FAQs', '/faqs/' ),
+		) as list( $place, $under, $title, $path ) ) {
+			$loc = get_nav_menu_locations();
+			if ( empty( $loc[ $place ] ) ) {
+				continue;
+			}
+			$parent = 0;
+			$last   = 0;
+			foreach ( (array) wp_get_nav_menu_items( $loc[ $place ] ) as $i ) {
+				if ( wp_parse_url( $i->url, PHP_URL_PATH ) === $path ) {
+					continue 2;
+				}
+				if ( $under === $i->title ) {
+					$parent = $i->ID;
+				}
+				$last = max( $last, $i->menu_order );
+			}
+			if ( $under && ! $parent ) {
+				continue;
+			}
+			wp_update_nav_menu_item( $loc[ $place ], 0, array( 'menu-item-title' => wp_slash( $title ), 'menu-item-url' => home_url( $path ), 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent, 'menu-item-position' => $last + 1 ) );
+			++$n;
+		}
+		return $n;
+	}
+
 	private function menu_items( $menu, $items, $parent = 0 ) {
 		foreach ( $items as $i ) {
 			$url = 0 === strpos( $i['url'], '/' ) ? home_url( $i['url'] ) : $i['url'];
@@ -169,6 +286,16 @@ class SaptTech_Import {
 }
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	WP_CLI::add_command( 'sapttech update', function () {
+		try {
+			foreach ( ( new SaptTech_Import() )->update() as $k => $v ) {
+				WP_CLI::log( "$k: " . ( is_array( $v ) ? ( $v ? implode( ', ', $v ) : 'none' ) : $v ) );
+			}
+			WP_CLI::success( 'Content is up to date.' );
+		} catch ( Exception $e ) {
+			WP_CLI::error( $e->getMessage() );
+		}
+	} );
 	WP_CLI::add_command( 'sapttech import', function () {
 		try {
 			WP_CLI::success( wp_json_encode( ( new SaptTech_Import() )->run() ) );
